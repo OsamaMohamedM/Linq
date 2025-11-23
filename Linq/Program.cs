@@ -1,10 +1,12 @@
-﻿namespace Linq
+﻿using Linq.Task2;
+
+namespace Linq
 {
     internal class Program
     {
-        static void Main(string[] args)
+        private static void Main(string[] args)
         {
-            Task1.Task_1_Solution.run();
+            Task_2_Solution.run();
         }
     }
 }

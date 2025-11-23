@@ -1,12 +1,8 @@
-
-using Microsoft.VisualBasic;
-
 namespace Task1
 {
     public static class Task_1_Solution
     {
-
-        static public void run()
+        public static void run()
         {
             List<Student> students = new List<Student>()
         {
@@ -31,12 +27,16 @@ namespace Task1
             new Student(19, "Sara", 21, 87.1m),
             new Student(20, "Tina", 23, 93.8m)
         };
+
             #region Q3
+
             var result = from student in students where student.age > 15 select student;
             var result2 = from student in students where student.age < 20 && student.grade > 15 select student;
-            #endregion
+
+            #endregion Q3
 
             #region Q4
+
             var result3 = students.FirstOrDefault(s => s.age < 23 && s.grade > 80, new Student(0, "", 0, 0));
             var result4 = students.FirstOrDefault(s => s.name.Contains("z"));
             if (result4 == null)
@@ -47,10 +47,11 @@ namespace Task1
             var result6 = students.LastOrDefault(s => s.grade < 60 || s.name.EndsWith('a'), new Student(0, "Unknown", 0, 0));
             var result7 = students.Find(s => s.id == 3);
             var result8 = students.FirstOrDefault(s => s.name == "Sara", new Student(0, "Unknown", 0, 0));
-            #endregion
 
+            #endregion Q4
 
             #region Q5
+
             List<int> lst = new List<int>()
             {
                 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
@@ -59,9 +60,11 @@ namespace Task1
             var result10 = lst.FindAll(num => num % 2 == 0 && num > 15);
 
             lst.Add(40);
-            #endregion
+
+            #endregion Q5
 
             #region Print Results
+
             Console.WriteLine("Q3 Results:");
             Console.WriteLine("Students with age > 15:");
             foreach (var student in result)
@@ -93,17 +96,18 @@ namespace Task1
             {
                 Console.WriteLine(num);
             }
-            #endregion
 
+            #endregion Print Results
         }
-
     }
+
     internal class Student
     {
         public int id;
         public string name;
         public int age;
         public decimal grade;
+
         public Student(int id, string name, int age, decimal grade)
         {
             this.id = id;
@@ -111,6 +115,7 @@ namespace Task1
             this.age = age;
             this.grade = grade;
         }
+
         public override string ToString()
         {
             return $"ID: {id}, Name: {name}, Age: {age}, Grade: {grade}";

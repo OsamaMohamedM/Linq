@@ -1,4 +1,5 @@
 ﻿using Linq.Task2;
+using Linq.Task3;
 
 namespace Linq
 {
@@ -6,7 +7,7 @@ namespace Linq
     {
         private static void Main(string[] args)
         {
-            Task_2_Solution.run();
+            Task_3_Solution.run();
         }
     }
 }

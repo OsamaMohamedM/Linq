@@ -91,6 +91,18 @@
             };
         }
 
+        public static List<product> GetProducts()
+        {
+            return new List<product>()
+            {
+                new product() { Name = "Laptop", Price = 1000 },
+                new product() { Name = "Smartphone", Price = 700 },
+                new product() { Name = "Tablet", Price = 300 },
+                new product() { Name = "Monitor", Price = 200 },
+                new product() { Name = "Keyboard", Price = 50 },
+            };
+        }
+
         public static void PrintHeader(string title)
         {
             Console.WriteLine();
@@ -161,6 +173,31 @@
         {
             public string Name { get; set; }
             public int Id { get; set; }
+        }
+
+        internal class product
+        {
+            public string Name { get; set; }
+            public int Price { get; set; }
+        }
+
+        internal class ProductComparer : IEqualityComparer<Utils.product>
+        {
+            public bool Equals(Utils.product x, Utils.product y)
+            {
+                if (x == null || y == null)
+                    return false;
+
+                return x.Name == y.Name && x.Price == y.Price;
+            }
+
+            public int GetHashCode(Utils.product obj)
+            {
+                if (obj == null)
+                    return 0;
+
+                return obj.Name.GetHashCode() ^ obj.Price.GetHashCode();
+            }
         }
     }
 }

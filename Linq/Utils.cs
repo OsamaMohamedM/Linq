@@ -181,9 +181,9 @@
             public int Price { get; set; }
         }
 
-        internal class ProductComparer : IEqualityComparer<Utils.product>
+        internal class ProductComparer : IEqualityComparer<product>
         {
-            public bool Equals(Utils.product x, Utils.product y)
+            public bool Equals(product x, product y)
             {
                 if (x == null || y == null)
                     return false;
@@ -191,7 +191,7 @@
                 return x.Name == y.Name && x.Price == y.Price;
             }
 
-            public int GetHashCode(Utils.product obj)
+            public int GetHashCode(product obj)
             {
                 if (obj == null)
                     return 0;

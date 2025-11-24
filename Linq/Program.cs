@@ -7,7 +7,7 @@ namespace Linq
     {
         private static void Main(string[] args)
         {
-            Task_3_Solution.run();
+            // Demo.DemoAllFunctions();
         }
     }
 }

@@ -1,37 +1,12 @@
-﻿namespace Linq.Task2
+﻿using static Linq.Utils;
+
+namespace Linq.Task2
 {
-    internal class Book
-    {
-        public string Author { get; set; }
-        public int Copies { get; set; }
-        public string Title { get; set; }
-
-        public override string ToString() => $"{Title} by {Author} ({Copies})";
-    }
-
     internal class Task_2_Solution
     {
         public static void run()
         {
-            List<Book> books = new List<Book> {
-                new Book { Title = "The Great Gatsby", Author = "F. Scott Fitzgerald", Copies = 1925 },
-                new Book { Title = "To Kill a Mockingbird", Author = "Harper Lee", Copies = 1960 },
-                new Book { Title = "1984", Author = "George Orwell", Copies = 1949 },
-                new Book { Title = "Pride and Prejudice", Author = "Jane Austen", Copies = 1813 },
-                new Book { Title = "The Catcher in the Rye", Author = "J.D. Salinger", Copies = 1951 },
-                new Book { Title = "The Hobbit", Author = "J.R.R. Tolkien", Copies = 1937 },
-                new Book { Title = "Fahrenheit 451", Author = "Ray Bradbury", Copies = 1953 },
-                new Book { Title = "Moby", Author = "Herman Melville", Copies = 1851 },
-                new Book { Title = "War and Peace", Author = "Leo Tolstoy", Copies = 1869 },
-                new Book { Title = "The Odyssey", Author = "Homer", Copies = 1900 },
-                new Book { Title = "The Divine Comedy", Author = "Dante Alighieri", Copies = 1320 },
-                new Book { Title = "Hamlet", Author = "William Shakespeare", Copies = 1603 },
-                new Book { Title = "The Brothers Karamazov", Author = "Fyodor Dostoevsky", Copies = 1880 },
-                new Book { Title = "Crime and Punishment", Author = "Fyodor Dostoevsky", Copies = 1866 },
-                new Book { Title = "Brave New World", Author = "Aldous Huxley", Copies = 1932 },
-                new Book { Title = "Jane Eyre", Author="Charlotte Brontë", Copies = 1847 },
-                new Book { Title = "Linq Eyre", Author="Charlotte Brontë", Copies = 1847 },
-            };
+            List<Book> books = Utils.GetBooks();
 
             #region OrderBy()
 
@@ -92,7 +67,6 @@
                     new { Name = "Mona", Age = 23 },
                     new { Name = "Hassan", Age = 22 }
                 };
-            // Project to printable strings
             var result15 = students.DistinctBy(s => s.Age).Select(s => $"{s.Name} ({s.Age})").ToList();
 
             #endregion Select
@@ -126,73 +100,46 @@
 
             #endregion Lookup
 
-            PrintHeader("OrderBy()");
-            PrintBooks("result1 - OrderBy Title", result1);
-            PrintBooks("result2 - OrderByDescending Copies", result2);
-            PrintBooks("result3 - OrderBy Author then by Copies desc", result3);
-            PrintBooks("result4 - OrderBy Title.Length then Title then Copies desc", result4);
+            Utils.PrintHeader("OrderBy()");
+            Utils.PrintSequnces("result1 - OrderBy Title", result1);
+            Utils.PrintSequnces("result2 - OrderByDescending Copies", result2);
+            Utils.PrintSequnces("result3 - OrderBy Author then by Copies desc", result3);
+            Utils.PrintSequnces("result4 - OrderBy Title.Length then Title then Copies desc", result4);
 
-            PrintHeader("Any() / All()");
-            PrintScalar("result5 - All titles length > 3", result5);
-            PrintScalar("result6 - All titles start with uppercase", result6);
-            PrintScalar("result7 - Any title contains 'LINQ' (case-insensitive)", result7);
-            PrintScalar("result8 - All copies > 5 OR Any copies == 0", result8);
+            Utils.PrintHeader("Any() / All()");
+            Utils.PrintScalar("result5 - All titles length > 3", result5);
+            Utils.PrintScalar("result6 - All titles start with uppercase", result6);
+            Utils.PrintScalar("result7 - Any title contains 'LINQ' (case-insensitive)", result7);
+            Utils.PrintScalar("result8 - All copies > 5 OR Any copies == 0", result8);
 
-            PrintHeader("Append / Prepend");
-            PrintBooks("result9 - books.Append(newBook)", result9);
-            PrintBooks("result10 - books.Prepend(anotherNewBook)", result10);
-            PrintBooks("test - prepend then append", test);
-            PrintScalar("result11 - books.Contains(newBook) && books.Contains(anotherNewBook)", result11);
+            Utils.PrintHeader("Append / Prepend");
+            Utils.PrintSequnces("result9 - books.Append(newBook)", result9);
+            Utils.PrintSequnces("result10 - books.Prepend(anotherNewBook)", result10);
+            Utils.PrintSequnces("test - prepend then append", test);
+            Utils.PrintScalar("result11 - books.Contains(newBook) && books.Contains(anotherNewBook)", result11);
 
-            PrintHeader("Aggregates");
-            PrintScalar("result12_1 - Sum of even numbers", result12_1);
-            PrintScalar("result12_2 - Count > 15", result12_2);
-            PrintScalar("result12_3 - Average of odd-or-zero projection", result12_3);
-            PrintScalar("result12_4 - Max - Min", result12_4);
-            PrintScalar("result12_5 - Second max (custom aggregate)", result12_5);
-            PrintScalar("result12_6 - Sum via Aggregate", result12_6);
-            PrintScalar("result12_7 - Product via Aggregate", result12_7);
-            PrintEnumerable("result12_8 - Squares", result12_8);
+            Utils.PrintHeader("Aggregates");
+            Utils.PrintScalar("result12_1 - Sum of even numbers", result12_1);
+            Utils.PrintScalar("result12_2 - Count > 15", result12_2);
+            Utils.PrintScalar("result12_3 - Average of odd-or-zero projection", result12_3);
+            Utils.PrintScalar("result12_4 - Max - Min", result12_4);
+            Utils.PrintScalar("result12_5 - Second max (custom aggregate)", result12_5);
+            Utils.PrintScalar("result12_6 - Sum via Aggregate", result12_6);
+            Utils.PrintScalar("result12_7 - Product via Aggregate", result12_7);
+            Utils.PrintEnumerable("result12_8 - Squares", result12_8);
 
-            PrintHeader("Select & Distinct");
-            PrintEnumerable("titles", titles);
-            PrintEnumerable("result13 - title lengths", result13);
-            PrintEnumerable("result14_1 - all chars from words (SelectMany)", result14_1);
-            PrintEnumerable("result14_2 - distinct words", result14_2);
-            PrintEnumerable("result15 - distinct by age (printed)", result15);
+            Utils.PrintHeader("Select & Distinct");
+            Utils.PrintEnumerable("titles", titles);
+            Utils.PrintEnumerable("result13 - title lengths", result13);
+            Utils.PrintEnumerable("result14_1 - all chars from words (SelectMany)", result14_1);
+            Utils.PrintEnumerable("result14_2 - distinct words", result14_2);
+            Utils.PrintEnumerable("result15 - distinct by age (Utils.Printed)", result15);
 
-            PrintHeader("GroupBy");
-            PrintEnumerable("result16 - sales totals by product", result16);
+            Utils.PrintHeader("GroupBy");
+            Utils.PrintEnumerable("result16 - sales totals by product", result16);
 
-            PrintHeader("Lookup");
-            PrintEnumerable("result17 - lookup even/odd", result17);
-        }
-
-        private static void PrintHeader(string title)
-        {
-            Console.WriteLine();
-            Console.WriteLine("=== " + title + " ===");
-        }
-
-        private static void PrintScalar(string label, object value)
-        {
-            Console.WriteLine($"{label}: {value}");
-            Console.WriteLine("\n\n\n");
-        }
-
-        private static void PrintEnumerable<T>(string label, IEnumerable<T> seq)
-        {
-            var items = seq is null ? "null" : string.Join(", ", seq);
-            Console.WriteLine($"{label}: [{items}]");
-            Console.WriteLine("\n\n\n");
-        }
-
-        private static void PrintBooks(string label, IEnumerable<Book> books)
-        {
-            Console.WriteLine(label + ":");
-            foreach (var b in books)
-                Console.WriteLine("  - " + b);
-            Console.WriteLine("\n\n\n");
+            Utils.PrintHeader("Lookup");
+            Utils.PrintEnumerable("result17 - lookup even/odd", result17);
         }
     }
 }

@@ -6,7 +6,7 @@ namespace Linq.Task2
     {
         public static void run()
         {
-            List<Book> books = Utils.GetBooks();
+            List<BookWithAuthorName> books = Utils.GetBookWithAuthorNames();
 
             #region OrderBy()
 
@@ -28,9 +28,9 @@ namespace Linq.Task2
 
             #region Append () , Prepend()
 
-            var newBook = new Book { Title = "The Alchemist", Author = "Paulo Coelho", Copies = 1988 };
+            var newBook = new BookWithAuthorName { Title = "The Alchemist", Author = "Paulo Coelho", Copies = 1988 };
             var result9 = books.Append(newBook).ToList();
-            var anotherNewBook = new Book { Title = "The Little Prince", Author = "Antoine de Saint-Exupéry", Copies = 1943 };
+            var anotherNewBook = new BookWithAuthorName { Title = "The Little Prince", Author = "Antoine de Saint-Exupéry", Copies = 1943 };
             var result10 = books.Prepend(anotherNewBook).ToList();
             var test = books.Prepend(anotherNewBook).Append(newBook).ToList();
             var result11 = test.Contains(newBook) && books.Contains(anotherNewBook);

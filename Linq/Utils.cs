@@ -29,26 +29,65 @@
                 };
         }
 
-        public static List<Book> GetBooks()
+        public static List<BookWithAuthorId> GetBooksWithAuthorId()
         {
-            return new List<Book> {
-                new Book { Title = "The Great Gatsby", Author = "F. Scott Fitzgerald", Copies = 1925 },
-                new Book { Title = "To Kill a Mockingbird", Author = "Harper Lee", Copies = 1960 },
-                new Book { Title = "1984", Author = "George Orwell", Copies = 1949 },
-                new Book { Title = "Pride and Prejudice", Author = "Jane Austen", Copies = 1813 },
-                new Book { Title = "The Catcher in the Rye", Author = "J.D. Salinger", Copies = 1951 },
-                new Book { Title = "The Hobbit", Author = "J.R.R. Tolkien", Copies = 1937 },
-                new Book { Title = "Fahrenheit 451", Author = "Ray Bradbury", Copies = 1953 },
-                new Book { Title = "Moby", Author = "Herman Melville", Copies = 1851 },
-                new Book { Title = "War and Peace", Author = "Leo Tolstoy", Copies = 1869 },
-                new Book { Title = "The Odyssey", Author = "Homer", Copies = 1900 },
-                new Book { Title = "The Divine Comedy", Author = "Dante Alighieri", Copies = 1320 },
-                new Book { Title = "Hamlet", Author = "William Shakespeare", Copies = 1603 },
-                new Book { Title = "The Brothers Karamazov", Author = "Fyodor Dostoevsky", Copies = 1880 },
-                new Book { Title = "Crime and Punishment", Author = "Fyodor Dostoevsky", Copies = 1866 },
-                new Book { Title = "Brave New World", Author = "Aldous Huxley", Copies = 1932 },
-                new Book { Title = "Jane Eyre", Author="Charlotte Brontë", Copies = 1847 },
-                new Book { Title = "Linq Eyre", Author="Charlotte Brontë", Copies = 1847 },
+            return new List<BookWithAuthorId> {
+                new BookWithAuthorId { Title = "The Great Gatsby", AuthorID = 1, Copies = 1925 },
+                new BookWithAuthorId { Title = "To Kill a Mockingbird", AuthorID = 2, Copies = 1960 },
+                new BookWithAuthorId { Title = "1984", AuthorID = 3, Copies = 1949 },
+                new BookWithAuthorId { Title = "Pride and Prejudice", AuthorID = 4, Copies = 1813 },
+                new BookWithAuthorId { Title = "The Catcher in the Rye", AuthorID = 5, Copies = 1951 },
+                new BookWithAuthorId { Title = "The Hobbit", AuthorID = 6, Copies = 1937 },
+                new BookWithAuthorId { Title = "Fahrenheit 451", AuthorID = 7, Copies = 1953 },
+                new BookWithAuthorId { Title = "Moby", AuthorID = 8, Copies = 1851 },
+                new BookWithAuthorId { Title = "War and Peace", AuthorID = 9, Copies = 1869 },
+                new BookWithAuthorId { Title = "The Odyssey", AuthorID = 10, Copies = 1900 },
+                new BookWithAuthorId { Title = "The Divine Comedy", AuthorID = 2, Copies = 1320 },
+                new BookWithAuthorId { Title = "Hamlet", AuthorID = 3, Copies = 1603 },
+                new BookWithAuthorId { Title = "The Brothers Karamazov", AuthorID = 4, Copies = 1880 },
+                new BookWithAuthorId { Title = "Crime and Punishment", AuthorID = 5, Copies = 1866 },
+                new BookWithAuthorId { Title = "Brave New World", AuthorID = 1, Copies = 1932 },
+                new BookWithAuthorId { Title = "Jane Eyre", AuthorID = 2, Copies = 1847 },
+                new BookWithAuthorId { Title = "Linq Eyre", AuthorID = 3, Copies = 1847 },
+            };
+        }
+
+        public static List<BookWithAuthorName> GetBookWithAuthorNames()
+        {
+            return new List<BookWithAuthorName> {
+                new BookWithAuthorName { Title = "The Great Gatsby", Author = "F. Scott Fitzgerald", Copies = 1925 },
+                new BookWithAuthorName { Title = "To Kill a Mockingbird", Author = "Harper Lee", Copies = 1960 },
+                new BookWithAuthorName { Title = "1984", Author = "George Orwell", Copies = 1949 },
+                new BookWithAuthorName { Title = "Pride and Prejudice", Author = "Jane Austen", Copies = 1813 },
+                new BookWithAuthorName { Title = "The Catcher in the Rye", Author = "J.D. Salinger", Copies = 1951 },
+                new BookWithAuthorName { Title = "The Hobbit", Author = "J.R.R. Tolkien", Copies = 1937 },
+                new BookWithAuthorName { Title = "Fahrenheit 451", Author = "Ray Bradbury", Copies = 1953 },
+                new BookWithAuthorName { Title = "Moby", Author = "Herman Melville", Copies = 1851 },
+                new BookWithAuthorName { Title = "War and Peace", Author = "Leo Tolstoy", Copies = 1869 },
+                new BookWithAuthorName { Title = "The Odyssey", Author = "Homer", Copies = 1900 },
+                new BookWithAuthorName { Title = "The Divine Comedy", Author = "Dante Alighieri", Copies = 1320 },
+                new BookWithAuthorName { Title = "Hamlet", Author = "William Shakespeare", Copies = 1603 },
+                new BookWithAuthorName { Title = "The Brothers Karamazov", Author = "Fyodor Dostoevsky", Copies = 1880 },
+                new BookWithAuthorName { Title = "Crime and Punishment", Author = "Fyodor Dostoevsky", Copies = 1866 },
+                new BookWithAuthorName { Title = "Brave New World", Author = "Aldous Huxley", Copies = 1932 },
+                new BookWithAuthorName { Title = "Jane Eyre", Author="Charlotte Brontë", Copies = 1847 },
+                new BookWithAuthorName { Title = "Linq Eyre", Author="Charlotte Brontë", Copies = 1847 },
+            };
+        }
+
+        public static List<Author> GetAuthors()
+        {
+            return new List<Author>() {
+             new Author { Id = 1, Name = "F. Scott Fitzgerald" },
+                new Author { Id = 2, Name = "Harper Lee" },
+                new Author { Id = 3, Name = "George Orwell" },
+                new Author { Id = 4, Name = "Jane Austen" },
+                new Author { Id = 5, Name = "J.D. Salinger" },
+                new Author { Id = 6, Name = "J.R.R. Tolkien" },
+                new Author { Id = 7, Name = "Ray Bradbury" },
+                new Author { Id = 8, Name = "Herman Melville" },
+                new Author { Id = 9, Name = "Leo Tolstoy" },
+                new Author { Id = 10, Name = "Homer" },
             };
         }
 
@@ -79,13 +118,22 @@
             Console.WriteLine("\n\n\n");
         }
 
-        internal class Book
+        internal class BookWithAuthorName
         {
             public string Author { get; set; }
             public int Copies { get; set; }
             public string Title { get; set; }
 
             public override string ToString() => $"{Title} by {Author} ({Copies})";
+        }
+
+        internal class BookWithAuthorId
+        {
+            public int AuthorID { get; set; }
+            public int Copies { get; set; }
+            public string Title { get; set; }
+
+            public override string ToString() => $"{Title} by {AuthorID} ({Copies})";
         }
 
         internal class Student
@@ -107,6 +155,12 @@
             {
                 return $"ID: {id}, Name: {name}, Age: {age}, Grade: {grade}";
             }
+        }
+
+        internal class Author
+        {
+            public string Name { get; set; }
+            public int Id { get; set; }
         }
     }
 }
